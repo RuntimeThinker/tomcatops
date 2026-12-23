@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Licensed to the Apache Software Foundation (ASF) under one or more
+  contributor license agreements. See the NOTICE file distributed with
+  this work for additional information regarding copyright ownership.
+  The ASF licenses this file to You under the Apache License, Version 2.0
+  (the "License"); you may not use this file except in compliance with
+  the License. You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<!--
+  TomcatOps modification: reduced and adapted from Apache Tomcat 11.0.30
+  conf/web.xml for platform-managed default web application settings.
+-->
+<!-- Master web.xml. New-TomcatInstance.ps1 copies this to each instance's conf folder. Production settings only. -->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1">
+
+  <servlet>
+    <servlet-name>default</servlet-name>
+    <servlet-class>org.apache.catalina.servlets.DefaultServlet</servlet-class>
+    <init-param>
+      <param-name>debug</param-name>
+      <param-value>0</param-value>
+    </init-param>
+    <init-param>
+      <param-name>listings</param-name>
+      <param-value>false</param-value>
+    </init-param>
+    <init-param>
+      <param-name>readonly</param-name>
+      <param-value>true</param-value>
+    </init-param>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+
+  <servlet>
+    <servlet-name>jsp</servlet-name>
+    <servlet-class>org.apache.jasper.servlet.JspServlet</servlet-class>
+    <init-param>
+      <param-name>fork</param-name>
+      <param-value>false</param-value>
+    </init-param>
+    <init-param>
+      <param-name>xpoweredBy</param-name>
+      <param-value>false</param-value>
+    </init-param>
+    <init-param>
+      <param-name>development</param-name>
+      <param-value>false</param-value>
+    </init-param>
+    <init-param>
+      <param-name>genStringAsCharArray</param-name>
+      <param-value>true</param-value>
+    </init-param>
+    <init-param>
+      <param-name>trimSpaces</param-name>
+      <param-value>true</param-value>
+    </init-param>
+    <init-param>
+      <param-name>modificationTestInterval</param-name>
+      <param-value>60</param-value>
+    </init-param>
+    <load-on-startup>3</load-on-startup>
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>default</servlet-name>
+    <url-pattern>/</url-pattern>
+  </servlet-mapping>
+
+  <servlet-mapping>
+    <servlet-name>jsp</servlet-name>
+    <url-pattern>*.jsp</url-pattern>
+    <url-pattern>*.jspx</url-pattern>
+  </servlet-mapping>
+
+  <!-- Security headers for every application. -->
+  <filter>
+    <filter-name>httpHeaderSecurity</filter-name>
+    <filter-class>org.apache.catalina.filters.HttpHeaderSecurityFilter</filter-class>
+    <async-supported>true</async-supported>
+    <init-param>
+      <param-name>hstsEnabled</param-name>
+      <param-value>true</param-value>
+    </init-param>
+    <init-param>
+      <param-name>hstsMaxAgeSeconds</param-name>
+      <param-value>31536000</param-value>
+    </init-param>
+    <init-param>
+      <param-name>antiClickJackingEnabled</param-name>
+      <param-value>true</param-value>
+    </init-param>
+    <init-param>
+      <param-name>antiClickJackingOption</param-name>
+      <param-value>SAMEORIGIN</param-value>
+    </init-param>
+    <init-param>
+      <param-name>blockContentTypeSniffingEnabled</param-name>
+      <param-value>true</param-value>
+    </init-param>
+  </filter>
+
+  <filter-mapping>
+    <filter-name>httpHeaderSecurity</filter-name>
+    <url-pattern>/*</url-pattern>
+    <dispatcher>REQUEST</dispatcher>
+  </filter-mapping>
+
+  <session-config>
+    <session-timeout>30</session-timeout>
+    <cookie-config>
+      <http-only>true</http-only>
+      <secure>true</secure>
+    </cookie-config>
+    <!-- Cookies only: session IDs never appear in URLs. -->
+    <tracking-mode>COOKIE</tracking-mode>
+  </session-config>
+
+  <!-- Without these, static files such as CSS are served with the wrong type and browsers ignore them. -->
+  <mime-mapping><extension>css</extension><mime-type>text/css</mime-type></mime-mapping>
+  <mime-mapping><extension>js</extension><mime-type>text/javascript</mime-type></mime-mapping>
+  <mime-mapping><extension>json</extension><mime-type>application/json</mime-type></mime-mapping>
+  <mime-mapping><extension>html</extension><mime-type>text/html</mime-type></mime-mapping>
+  <mime-mapping><extension>htm</extension><mime-type>text/html</mime-type></mime-mapping>
+  <mime-mapping><extension>txt</extension><mime-type>text/plain</mime-type></mime-mapping>
+  <mime-mapping><extension>xml</extension><mime-type>text/xml</mime-type></mime-mapping>
+  <mime-mapping><extension>svg</extension><mime-type>image/svg+xml</mime-type></mime-mapping>
+  <mime-mapping><extension>png</extension><mime-type>image/png</mime-type></mime-mapping>
+  <mime-mapping><extension>jpg</extension><mime-type>image/jpeg</mime-type></mime-mapping>
+  <mime-mapping><extension>jpeg</extension><mime-type>image/jpeg</mime-type></mime-mapping>
+  <mime-mapping><extension>gif</extension><mime-type>image/gif</mime-type></mime-mapping>
+  <mime-mapping><extension>ico</extension><mime-type>image/x-icon</mime-type></mime-mapping>
+  <mime-mapping><extension>webp</extension><mime-type>image/webp</mime-type></mime-mapping>
+  <mime-mapping><extension>woff</extension><mime-type>font/woff</mime-type></mime-mapping>
+  <mime-mapping><extension>woff2</extension><mime-type>font/woff2</mime-type></mime-mapping>
+  <mime-mapping><extension>ttf</extension><mime-type>font/ttf</mime-type></mime-mapping>
+  <mime-mapping><extension>otf</extension><mime-type>font/otf</mime-type></mime-mapping>
+  <mime-mapping><extension>eot</extension><mime-type>application/vnd.ms-fontobject</mime-type></mime-mapping>
+  <mime-mapping><extension>pdf</extension><mime-type>application/pdf</mime-type></mime-mapping>
+
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    <welcome-file>index.htm</welcome-file>
+    <welcome-file>index.jsp</welcome-file>
+  </welcome-file-list>
+
+</web-app>

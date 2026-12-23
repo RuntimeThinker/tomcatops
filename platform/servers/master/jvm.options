@@ -1,0 +1,18 @@
+# Java-level master settings. New-TomcatInstance.ps1 applies these to every service.
+# Purpose: shared JVM flags (GC, OOM handling, encoding) for all Tomcat services.
+# Usage: edit on the manager's master (or a copy in servers\levels\<cluster>\), then apply with Update-TomcatConfig.ps1 (guide section 6).
+# Not here: heap (computed from sizing.psd1), thread limits (levels\<level>\level.psd1), JMX (installer).
+# Lines starting with # are ignored. __BASE__ is replaced with the instance folder.
+-XX:+UseZGC
+-XX:MaxMetaspaceSize=1024m
+-XX:+UseStringDeduplication
+-XX:+DisableExplicitGC
+-XX:+AlwaysPreTouch
+-XX:+ExitOnOutOfMemoryError
+-XX:+HeapDumpOnOutOfMemoryError
+-XX:HeapDumpPath=__BASE__\logs
+-Xlog:gc*:file=__BASE__\logs\gc.log:time,uptime,level,tags:filecount=10,filesize=20m
+-Djava.awt.headless=true
+-Dfile.encoding=UTF-8
+-Dsun.rmi.dgc.client.gcInterval=3600000
+-Dsun.rmi.dgc.server.gcInterval=3600000

@@ -1,0 +1,26 @@
+name: Usage question
+description: Ask a non-security question about using TomcatOps.
+title: "question: "
+labels:
+  - question
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include real host names, addresses, accounts, secrets or customer data. For vulnerabilities, follow [SECURITY.md](../../SECURITY.md), not this form."
+  - type: input
+    id: version
+    attributes:
+      label: TomcatOps version or commit
+      placeholder: "v0.1.0 or commit hash"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: What do you need help with?
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried?

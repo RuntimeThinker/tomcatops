@@ -1,0 +1,19 @@
+<!-- JDBC and JMS resources for every host in this cluster. Edit on the manager's master, then apply with Configure or Update-TomcatConfig.ps1 (guide section 6). -->
+<!-- No resources yet: Tomcat runs without them. Add them before deploying the apps that need them (guide 6.2). -->
+<!-- Passwords: write ${TC_<NAME>} only. Set the value on each host with Set-TomcatSecret.ps1 -SetMissing (guide 6.4). -->
+<!-- The installer refuses this file while any CHANGE_ME remains outside comments. JDBC and JMS driver jars go in servers\master\lib (or this cluster's lib). -->
+
+<!-- Example JDBC pool: copy the block below the comments, remove the comment marks, set name, url, username and a ${TC_...} password name -->
+<!--
+<Resource name="jdbc/orders" auth="Container" type="javax.sql.DataSource"
+          factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+          driverClassName="oracle.jdbc.OracleDriver"
+          url="jdbc:oracle:thin:@CHANGE_ME-DBHOST:1521/CHANGE_ME_SERVICE"
+          username="CHANGE_ME_USER" password="${TC_JDBC_ORDERS_PASSWORD}"
+          maxActive="20" maxIdle="20" minIdle="2" initialSize="2" maxWait="10000"
+          testOnBorrow="true" testWhileIdle="true" rollbackOnReturn="true"
+          validationQuery="SELECT 1 FROM DUAL" validationInterval="30000"
+          timeBetweenEvictionRunsMillis="60000" minEvictableIdleTimeMillis="180000"
+          removeAbandoned="true" removeAbandonedTimeout="1800" logAbandoned="true"
+          jmxEnabled="true" fairQueue="true" />
+-->

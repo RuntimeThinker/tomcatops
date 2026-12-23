@@ -1,0 +1,31 @@
+TomcatOps
+
+TomcatOps is an independently developed project. It is not an official Apache Software Foundation product,
+and is not affiliated with or endorsed by the Apache Software Foundation.
+
+TomcatOps project code is licensed under the Apache License, Version 2.0 (see LICENSE), except where a file-specific
+notice or third-party attribution states otherwise.
+
+Apache Tomcat, Apache httpd and Apache are trademarks of The Apache Software Foundation. Other product names (IBM HTTP
+Server, Microsoft IIS, nginx, HAProxy, F5, Kemp, Java) are trademarks of their respective owners and are used only to
+describe compatibility.
+
+This repository does not bundle third-party binaries. Tomcat, the JDK, web servers, connectors and JDBC drivers are
+downloaded and installed by the operator from their publishers.
+
+The following configuration files are adapted from Apache Tomcat 11.0.30 and licensed under the Apache License,
+Version 2.0. Copyright 1999-2026 The Apache Software Foundation. Each file contains a notice describing the TomcatOps
+modifications:
+
+- platform/servers/master/logging.properties (conf/logging.properties)
+- platform/servers/master/server.xml.tpl (conf/server.xml)
+- platform/servers/master/web.xml (conf/web.xml)
+
+Upstream sources:
+
+- https://github.com/apache/tomcat/blob/11.0.30/conf/logging.properties
+- https://github.com/apache/tomcat/blob/11.0.30/conf/server.xml
+- https://github.com/apache/tomcat/blob/11.0.30/conf/web.xml
+
+CODE_OF_CONDUCT.md is adapted from Contributor Covenant version 2.1 under the Creative Commons Attribution 4.0
+International License. Its attribution section identifies the source, license and project-level reporting-text change.

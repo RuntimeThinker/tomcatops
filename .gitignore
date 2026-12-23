@@ -1,0 +1,64 @@
+# OS-generated files
+.DS_Store
+Thumbs.db
+thumbs.db
+Desktop.ini
+desktop.ini
+
+# Editor and IDE state
+.vscode/
+.idea/
+.vs/
+*.code-workspace
+*.suo
+*.user
+*.swp
+*.swo
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*~
+~$*
+
+# Runtime logs
+*.log
+logs/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+*.local
+*.local.*
+local.settings.json
+site-answers.psd1
+secrets/
+*.secret
+*.secrets
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.key
+*.pem
+
+# Site-specific configuration and downloaded dependencies
+platform/servers/levels/*/
+platform/servers/master/trusted-certs/*
+platform/servers/master/lib/*.jar
+
+# Generated outputs only; build/ contains required project scripts and stays trackable.
+/dist/
+/out/
+/artifacts/
+/coverage/
+/TestResults/
+**/bin/
+**/obj/
+/target/
+.cache/

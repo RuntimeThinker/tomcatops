@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Master context.xml. New-TomcatInstance.ps1 copies this to each instance's conf folder. -->
+<Context useHttpOnly="true" reloadable="false">
+    <CookieProcessor sameSiteCookies="lax" />
+    <Resources cachingAllowed="true" cacheMaxSize="51200" />
+    <!-- MQ client manifest lists jars that are not installed; skip manifest Class-Path scanning. -->
+    <JarScanner scanManifest="false" />
+
+    __RESOURCE_LINKS__
+</Context>

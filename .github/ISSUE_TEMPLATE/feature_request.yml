@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest a general improvement to TomcatOps.
+title: "feature: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include organization-specific workflows, host names, addresses or confidential information."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Describe the general operational need.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
