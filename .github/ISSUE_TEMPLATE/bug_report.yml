@@ -1,0 +1,44 @@
+name: Bug report
+description: Report a reproducible problem with TomcatOps.
+title: "bug: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: "For security vulnerabilities, do not use this form. Follow [SECURITY.md](../../SECURITY.md). Remove real host names, addresses, account names, secrets and customer data."
+  - type: input
+    id: version
+    attributes:
+      label: TomcatOps version or commit
+      placeholder: "v0.1.0 or commit hash"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include Windows Server, Windows PowerShell, Tomcat and JDK versions. Use generic values only.
+      placeholder: "Windows Server 2022; Windows PowerShell 5.1; Tomcat 11.0.x; JDK 21"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal, anonymized configuration if needed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Redact secrets and organization-specific information from output.
+    validations:
+      required: true
