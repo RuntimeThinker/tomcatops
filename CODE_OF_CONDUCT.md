@@ -36,7 +36,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-No private Code of Conduct contact route is configured for this release. Do not invite conduct reports until a monitored project contact method is published and verified. Once configured, instances of abusive, harassing, or otherwise unacceptable behavior should be reported privately to the project maintainers. Do not include sensitive details in public issues or discussions.
+No private Code of Conduct contact route is configured. Do not invite conduct reports until a monitored project contact method is published and verified. Once configured, instances of abusive, harassing, or otherwise unacceptable behavior should be reported privately to the project maintainers. Do not include sensitive details in public issues or discussions.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 

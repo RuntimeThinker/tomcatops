@@ -3,7 +3,9 @@
 All notable changes to this project are documented in this file. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org).
 
-## [0.1.0] - 2026-12-24
+## [Unreleased]
+
+> This is the candidate content for the intended v0.1.0 release. The `v0.1.0` tag is not published on GitHub, and no GitHub release exists; this is not a published release record.
 
 ### Added
 
@@ -51,7 +53,7 @@ All notable changes to this project are documented in this file. The format is b
 
 - Known limitation: authenticated JMX clients may be able to read TLS keystore and optional truststore passwords from JVM properties. Until corrected, restrict both JMX and RMI registry ports with Windows Firewall and network ACLs to approved monitoring hosts, use a trusted management VLAN where available, and retain TLS and JMX authentication. These are compensating controls only; they do not prevent an authenticated JMX client from reading the passwords. See [SECURITY.md](SECURITY.md).
 - Manager configuration preflight now blocks remote JMX unless `JmxSsl = $true` is set in `manager-access.psd1`; host-side checks remain in place.
-- Windows PowerShell 5.1 parser, Pester, PSScriptAnalyzer, Windows installation, deployment and rollback integration validation has not been executed for this release.
+- Windows PowerShell 5.1 parser, Pester, PSScriptAnalyzer, Windows installation, deployment and rollback integration validation has not been executed for this release candidate.
 - GitHub private vulnerability reporting is not enabled or verified, and no private Code of Conduct contact route is configured. Do not invite security or conduct reports until the respective private routes are operational.
 
 ### Fixed

@@ -89,12 +89,12 @@ Tomcat 11 needs Java 17 or later on every Tomcat host. Choose one way:
 
 There is one folder to work in: `<ManagerRoot>\platform`. You put the package there once; the setup writes your configuration into it, and every later command runs from it. The download location does not matter.
 
-1. Download the latest release of this repository (`Source code (zip)` on the Releases page, or clone it) and extract it anywhere, for example in your Downloads folder. It contains a folder named `platform`.
+1. No GitHub release is published yet. To try the unreleased v0.1.0 candidate, clone its branch with `git clone --branch release/v0.1.0 https://github.com/RuntimeThinker/tomcatops.git` and use the resulting folder. This candidate has not completed Windows validation and is not a supported production release. For a future published release, download its `Source code (zip)` from the [GitHub Releases page](https://github.com/RuntimeThinker/tomcatops/releases). The repository contains a folder named `platform`.
 2. Copy that `platform` folder into your ManagerRoot (copying the whole extracted release there is fine too: the repository's other files may stay next to `platform`), unblock it (Windows marks downloaded files and would refuse to run them) and check it:
 
 ```powershell
 $managerRoot = ''   # REQUIRED: your ManagerRoot (worksheet), for example D:\tomcat-manager
-$release     = ''   # REQUIRED: the extracted release folder, the one that contains 'platform', for example C:\Users\me\Downloads\tomcatops-v0.1.0
+$release     = ''   # REQUIRED: the cloned repository folder containing 'platform', for example C:\src\tomcatops
 if (-not $managerRoot -or -not $release) { throw 'Fill in the REQUIRED values at the top of this block first.' }
 New-Item -ItemType Directory -Force -Path $managerRoot | Out-Null
 Copy-Item "$release\platform" $managerRoot -Recurse
