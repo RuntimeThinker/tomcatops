@@ -76,12 +76,12 @@ flowchart LR
 
 ## Why
 
-Running Tomcat on many Windows servers by hand is slow and error-prone. Every change touches each server, users see errors while a server restarts, and one mistake can leave a cluster half changed. TomcatOps turns each of these jobs into one command that is checked first, applied server by server without dropping user requests, verified, recorded and undone automatically when something fails.
+Running Tomcat on many Windows servers by hand is slow and error-prone. Every change touches each server, users see errors while a server restarts, and one mistake can leave a cluster half changed. TomcatOps turns each of these jobs into one command that is checked first, applied server by server with traffic draining and health checks to minimize service disruption, verified, recorded and undone automatically when something fails.
 
 ## Features
 
 - **One command per change** across a cluster: `Configure`, `Restart`, `Deploy`, `AppRollback`, `Patch`, `Rollback`, `SetSecret`, `Decommission`, plus read-only `Status` and `SecurityReport`.
-- **No dropped requests.** Each server is taken out of the web tier, its open requests finish, it is changed and health-checked, and it is put back before the next server. On every stop Tomcat also closes its ports first and lets open requests finish.
+- **Designed for zero-downtime rolling deployments, using traffic draining, health checks and sequential host updates to minimize service disruption.**
 - **Works with your web tier**: IHS, Apache httpd or IIS with mod_jk; Apache mod_proxy_balancer; nginx; any load balancer with a health check (IIS ARR, F5, HAProxy, nginx Plus, Kemp, cloud).
 - **Safe by default.** The configuration is checked before every run; each host is backed up and restored automatically when a change or health check fails; change-controlled environments require a change number and a typed confirmation.
 - **Guided setup** for a new site (`Initialize-Platform.ps1`, interactive or from an answers file), and `-AddCluster` to grow later. Several clusters can share a server.
