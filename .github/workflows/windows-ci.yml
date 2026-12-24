@@ -1,0 +1,49 @@
+name: Windows CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-checks:
+    name: Windows PowerShell 5.1 checks
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) {
+            Write-Host "Expected Windows PowerShell 5.1; found $($PSVersionTable.PSVersion)" -ForegroundColor Red
+            exit 1
+          }
+          Write-Host "Running Windows PowerShell $($PSVersionTable.PSVersion)"
+
+      - name: Install Pester and PSScriptAnalyzer
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          try {
+            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+            Install-Module -Name Pester -MinimumVersion 5.5.0 -MaximumVersion 5.99.99 -Repository PSGallery -Scope CurrentUser -Force -SkipPublisherCheck
+            Install-Module -Name PSScriptAnalyzer -Repository PSGallery -Scope CurrentUser -Force
+          }
+          catch {
+            Write-Host "Installing CI modules failed: $($_.Exception.Message)" -ForegroundColor Red
+            exit 1
+          }
+
+      - name: Run repository checks
+        shell: powershell
+        run: .\build\Test-Repository.ps1
