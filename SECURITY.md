@@ -2,13 +2,13 @@
 
 ## Supported versions
 
-TomcatOps v0.1.0 is being prepared and no release has been published yet. After publication, only the latest release will be supported; upgrade to that release before reporting a vulnerability.
+No GitHub release has been published, so there is no supported released version yet. The current release candidate is intended to become v0.1.0. After the first release, only the latest release will be supported; upgrade to that release before reporting a vulnerability.
 
 ## Reporting a vulnerability
 
 **Do not open a public issue, pull request or discussion for a security problem.**
 
-GitHub private vulnerability reporting is not enabled or verified for this release. Before inviting vulnerability reports, the repository owner must enable it in repository settings and verify that **Security** > **Report a vulnerability** is available. Until then, do not invite security reports; never use a public issue, pull request or discussion.
+GitHub private vulnerability reporting is not enabled or verified for this repository. Before inviting vulnerability reports, the repository owner must enable it in repository settings and verify that **Security** > **Report a vulnerability** is available. Until then, do not invite security reports; never use a public issue, pull request or discussion.
 
 When enabled, report privately from the repository's **Security** tab using **Report a vulnerability**. Include:
 

@@ -48,7 +48,7 @@ Running Tomcat on many Windows servers by hand is slow and error-prone. Every ch
 | Operating system | Windows Server 2019 or later (target; v0.1.0 Windows validation pending) |
 | PowerShell | Windows PowerShell 5.1 (built into Windows Server) |
 | Apache Tomcat | 11.0.x, Windows zip distribution |
-| Java | JDK 17 or later (tested with 21) |
+| Java | JDK 17 or later |
 | Service account | Domain account, group managed service account (gMSA) or built-in account |
 
 | Web tier (`Frontend` in `level.psd1`) | Drain method | Lab-tested |
@@ -83,10 +83,10 @@ flowchart LR
 
 **Prerequisites:** Windows Server hosts with a JDK 17+ and the Tomcat 11 Windows zip; a manager server with WinRM (TCP 5985) and SMB (TCP 445) access to the hosts; an account that is a local administrator on the hosts. Details: [guide, section 1](platform/docs/tomcat-platform-guide.md#1-concepts-and-prerequisites).
 
-1. **Put the platform on the manager.** Download the latest release (or clone this repository), copy its `platform` folder into the folder you want as the manager root, for example `D:\tomcat-manager`, and unblock it. Everything is run from `D:\tomcat-manager\platform` from now on:
+1. **Get the platform files.** No GitHub release is published yet. To inspect the unreleased v0.1.0 candidate, clone the `release/v0.1.0` branch with `git clone --branch release/v0.1.0 https://github.com/RuntimeThinker/tomcatops.git`. This candidate has not completed Windows validation and is not a supported production release. Copy its `platform` folder into the folder you want as the manager root, for example `D:\tomcat-manager`, and unblock it. Everything is run from `D:\tomcat-manager\platform` from now on:
 
    ```powershell
-   $release = ''   # REQUIRED: the extracted release folder, the one that contains 'platform', for example C:\Users\me\Downloads\tomcatops-release
+   $release = ''   # REQUIRED: the cloned repository folder, the one that contains 'platform', for example C:\src\tomcatops
    if (-not $release) { throw 'Fill in the REQUIRED values at the top of this block first.' }
    Copy-Item "$release\platform" 'D:\tomcat-manager' -Recurse
    cd 'D:\tomcat-manager\platform'
@@ -181,7 +181,7 @@ Every run ends with a `RESULT:` block (`SUCCESS`, `FAILED`, `BLOCKED`, `CANCELLE
 
 ## Project status
 
-This v0.1.0 release has not been validated on Windows in this release review: Windows PowerShell 5.1 parser checks, Pester, PSScriptAnalyzer, Windows installation, deployment and rollback integration tests were not executed. Earlier project documentation describes lab coverage on Windows Server 2025, but it was not independently verified here and does not establish compatibility across every Windows environment or security certification. Several load balancers listed above have not yet been lab-tested.
+The `v0.1.0` tag is not published on GitHub, and no GitHub release exists. This tree describes the unreleased v0.1.0 candidate, not a supported release. Windows PowerShell 5.1 parser checks, Pester, PSScriptAnalyzer, Windows installation, deployment and rollback integration tests were not executed for this release review. Earlier project documentation describes lab coverage on Windows Server 2025, but it was not independently verified here and does not establish compatibility across every Windows environment or security certification. Several load balancers listed above have not yet been lab-tested.
 
 GitHub private vulnerability reporting is not enabled or verified, and the project has no configured private Code of Conduct contact route. Do not send security or conduct reports until their respective private routes are configured, monitored and verified. Never submit them publicly.
 

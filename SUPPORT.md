@@ -15,4 +15,4 @@ Before submitting, remove host names, public or private addresses, account names
 
 For vulnerabilities, follow [SECURITY.md](SECURITY.md); do not open a public issue.
 
-No private Code of Conduct contact route is configured for this release. Do not invite conduct reports until a monitored project contact method is published and verified. When available, concerns must be reported privately, not in an issue, pull request or discussion. Do not use a public issue for a conduct report.
+No private Code of Conduct contact route is configured. Do not invite conduct reports until a monitored project contact method is published and verified. When available, concerns must be reported privately, not in an issue, pull request or discussion. Do not use a public issue for a conduct report.
