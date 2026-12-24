@@ -11,9 +11,56 @@ TomcatOps is an open-source, PowerShell-based platform for managing Apache Tomca
 
 Written in Windows PowerShell 5.1, TomcatOps installs, configures, deploys, patches, restarts and decommissions Tomcat 11 clusters one server at a time, with web-tier draining, health checks and automatic rollback. It requires no agent or extra software on the servers. Site-specific configuration is created by guided setup and kept out of this repository.
 
+## Architecture
+
+The Windows deployment manager validates the master configuration, synchronizes platform files and artifacts to configured hosts over SMB/UNC, and runs host-side PowerShell operations over WinRM. Hosts are processed one at a time. When a cluster configures a `Frontend`, host-side operations use its corresponding drain and re-enable mechanism; the web tier is optional.
+
+```mermaid
+flowchart LR
+    operator([Administrator / operations engineer])
+
+    subgraph manager["Windows deployment manager"]
+        master["Master configuration<br/>regions, clusters and app settings"]
+        control["PowerShell management layer<br/>preflight validation and host-by-host orchestration"]
+        artifacts["Local release artifacts<br/>WAR, Tomcat and JDK archives"]
+        managerRecord["Manager logs, cluster history<br/>and master backups"]
+        master -->|configuration input| control
+        control --> managerRecord
+    end
+
+    subgraph hosts["Configured Windows Server hosts"]
+        platformFiles["Synced platform files<br/>and staged artifacts"]
+        hostScripts["Host-side PowerShell operations<br/>including local health checks"]
+        tomcat["Tomcat instance(s)<br/>Windows services"]
+        recovery["Per-host recovery data<br/>configuration backups, app releases and versions"]
+        hostRecord["Host logs and<br/>change history"]
+        platformFiles --> hostScripts
+        hostScripts -->|configure, deploy, patch, restart, rollback| tomcat
+        tomcat -->|health-check response| hostScripts
+        hostScripts -->|save prior state| recovery
+        recovery -.->|restore / rollback where supported| hostScripts
+        hostScripts --> hostRecord
+    end
+
+    clients([Application clients])
+    web["Optional web tier<br/>configured per cluster Frontend"]
+
+    operator -->|Invoke-Cluster.ps1| control
+    master -->|SMB / UNC master sync| platformFiles
+    artifacts -->|SMB / UNC artifact copies| platformFiles
+    control -->|WinRM / PowerShell remoting| hostScripts
+    hostScripts -->|run result via WinRM| control
+    hostScripts -.->|Frontend-aware traffic coordination| web
+    clients -->|application traffic, when configured| web
+    web -->|HTTP / HTTPS / AJP, as configured| tomcat
+```
+
+`Frontend` selects the optional web-tier behavior. `ModJk` and `ApacheProxy` use configured status endpoints; `HealthCheck` takes `/ping/lb.html` offline for the load balancer to detect; open-source nginx has no drain API and relies on graceful Tomcat stop and nginx retry. With `Frontend = 'None'`, web-tier draining is skipped. Health-check endpoints and traffic-drain behavior depend on the selected mode and configuration.
+
 ## Contents
 
 - [Why](#why)
+- [Architecture](#architecture)
 - [Features](#features)
 - [Supported environments](#supported-environments)
 - [How it works](#how-it-works)
@@ -62,18 +109,6 @@ Running Tomcat on many Windows servers by hand is slow and error-prone. Every ch
 F5, Kemp, HAProxy, nginx Plus and cloud load balancers use the `HealthCheck` mode; they are documented but not lab-tested yet ([help wanted](CONTRIBUTING.md#ways-to-contribute)).
 
 ## How it works
-
-```mermaid
-flowchart LR
-    op([Operator]) -->|Invoke-Cluster.ps1| mgr[Deployment manager<br/>master configuration]
-    mgr -->|WinRM, one host at a time| h1[Tomcat host 1<br/>instances app1, app2]
-    mgr -->|WinRM| h2[Tomcat host 2<br/>instances app1, app2]
-    h1 -.->|drain / enable| web[Web tier<br/>mod_jk, mod_proxy, nginx,<br/>load balancer]
-    h2 -.->|drain / enable| web
-    users([Users]) --> web
-    web --> h1
-    web --> h2
-```
 
 - A **deployment manager** (a Windows server) holds the **master**: the platform scripts and your configuration. It owns one or more **regions** (for example `staging`, `production`).
 - A **cluster** is a set of hosts running the same Tomcat **instances** with the same configuration, described in one `level.psd1`.
